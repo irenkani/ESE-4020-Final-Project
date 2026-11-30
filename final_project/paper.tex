@@ -1,0 +1,385 @@
+\documentclass{article}
+% NeurIPS 2026 preprint format for course project (not accepted to NeurIPS).
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Does Recent Team Performance Improve Major League Baseball Attendance Prediction?}
+\author{Kate Hong \qquad Irenka Ni \qquad Rachel Ma\\[4pt] University of Pennsylvania\\[4pt] \small Video: \textit{[insert video URL before submission]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Does recent team performance improve Major League Baseball (MLB) attendance prediction beyond team identity, schedule and historical attendance? Using Retrosheet, we train on 36,270 regular-season games from 2008--2024, excluding 2020--2021, and evaluate on a held-out 2025 season (2,423 games). Adding previous-season home attendance strengthens the contextual ridge baseline; adding eight strictly prior-date performance features further reduces final-test mean absolute error (MAE) from 5,398 to 5,096 attendees. The paired gain is 302 (5.6\%; 95\% date-block interval [232, 363]; home-team interval [174, 431]). Random forest MAE also falls, from 5,387 to 4,918, with positive paired intervals under both resampling schemes. Both improvements persist when Athletics and Rays home games are excluded. Recent performance adds predictive information for these fitted models, although the comparison does not identify a causal effect of winning.
+\end{abstract}
+\section{Introduction}
+MLB attendance varies across teams, opponents and dates. Accurate game-level forecasts can help with staffing and other ballpark operations. Whether recent on-field results provide additional predictive information is less obvious: persistent differences in fan demand, market size and venue capacity may dominate short-term changes in team performance.
+
+We ask whether adding recent team performance reduces out-of-time attendance MAE beyond a model already informed by the home team, visiting team, calendar and previous-season home attendance. We compare nested feature sets on identical games under the same chronological validation design. Our question concerns prediction rather than whether winning causes changes in attendance. The primary comparison is between two ridge regressors, with and without recent performance, and the previous-season home-team mean provides a demanding historical benchmark.
+\section{Related work}
+Prior research identifies team success and game context as potential determinants of attendance. Lemke et al.\ \cite{lemke2010} use censored regression with home-team fixed effects to model individual games in the 2007 MLB season, accounting for rivalry and other contextual factors; they report that relationships differ between small and large markets. Kim and Chang \cite{kim2023} study accumulated winning performance and attendance and report associations that differ between the home and visiting teams. These studies motivate including both teams' recent records. Our emphasis is different: rather than estimate causal effects or interpret individual coefficients as determinants of demand, we measure the incremental out-of-time prediction gain of a group of performance features over a strong historical baseline.
+\section{Data and features}
+\paragraph{Source and sample.} We use the public Retrosheet \texttt{gameinfo.csv} file \cite{retrosheet}, which contains 226,221 records across its full historical coverage. We retain regular-season games in 2008--2024, excluding 2020 and 2021 because pandemic conditions disrupted attendance. Of 36,439 otherwise eligible records, 169 have missing or nonpositive attendance, leaving 36,270 observations. Dates and team identifiers are required; game IDs are unique. The target is recorded game attendance. The 2007 regular season supplies historical features only and is not used as a supervised training or evaluation season. The file also contains 2025, which was excluded before development feature construction; 2,423 eligible games form the final test.
+\paragraph{Context.} The original model uses home and visiting team identifiers, calendar month and weekday. These are one-hot encoded. We extend this context with the home team's mean attendance in the most recent preceding eligible season. For 2022 this is 2019, avoiding pandemic-era attendance; for 2008 it is 2007. If a team has no prior-season record, we use the preceding eligible season's league-wide mean. The same historical quantity is the standalone benchmark. Team identifiers are used as recorded; no venue or franchise crosswalk is assumed.
+\paragraph{Performance.} We use the game scores and winning team in \texttt{gameinfo.csv}, avoiding a join with \texttt{teamstats.csv}. For each team, we calculate four features: season-to-date win fraction, last-ten-game win fraction, mean runs scored over the last ten games and mean runs allowed over the last ten games. The home and visiting teams each contribute four features. Only regular-season games dated strictly before the target game are used; neither game of a same-date doubleheader can inform the other. Historical games with missing attendance remain available for these features. Suspended games and games without a valid winner or score are omitted from performance histories to avoid uncertain completion times. Opening-day season-to-date win fraction uses the prior eligible season's win fraction; recent-game windows may extend into that prior season, using up to ten available games. Missing team history falls back to prior-season league averages. All numeric features are finite; the implementation asserts that the latest contributing date precedes the prediction date.
+\section{Methods}
+\paragraph{Historical benchmark.} Let $p(s)$ be the last eligible season preceding $s$, and $G_{h,p(s)}$ the positive-attendance home games of team $h$ in that season. The benchmark for game $i$ is
+\begin{equation}
+\hat y_i^{\mathrm{hist}}=\frac{1}{|G_{h(i),p(s)}|}\sum_{j\in G_{h(i),p(s)}}y_j.
+\end{equation}
+\paragraph{Ridge regression.} For encoded features $x_i$, ridge estimates coefficients by minimizing
+\begin{equation}
+\sum_{i\in T}(y_i-\beta_0-x_i^\top\beta)^2+\alpha\|\beta\|_2^2.
+\end{equation}
+The intercept is not penalized. We compare the original contextual model, the strengthened contextual model including lagged attendance, and the strengthened model including all eight performance features. Continuous predictors are standardized with training-fold statistics; one-hot encoders are also fitted on training data only. The penalty is tuned separately for each specification over 13 logarithmically spaced values from $10^{-3}$ to $10^3$ using the mean MAE of six expanding-window folds. Selected penalties are 3.1623, 100 and 100 respectively.
+\paragraph{Random forest.} As a secondary nonlinear extension, we fit a random forest to each of the same two lagged-attendance feature sets. Each forest averages 64 bootstrap-trained regression trees, using squared-error splits and a random half of the encoded features at each split (seed 42). We tune two configurations, maximum depth/minimum leaf size $(10,20)$ and $(16,10)$, on the same six folds, selecting $(16,10)$ for both feature sets. Encoders are fit on training data only; numeric features are unscaled.
+\section{Experimental setup}
+\paragraph{Temporal evaluation.} The six forward-chaining validation seasons are 2016, 2017, 2018, 2019, 2022 and 2023; each model is trained on earlier eligible seasons only. Each tuned model is then fitted on eligible observations through 2023 and evaluated on 2024. Because the original 2024 results informed the revised feature set, 2024 is explicitly a development/selection set, not a clean final test. Prior game scores from the evaluation season may enter later game predictions in that season, reflecting daily updating; attendance from that season is not used as a feature or for refitting. After completing development, we saved the frozen protocol (including code and data hashes), refitted the fixed models through 2024, and scored 2025 once. The primary comparison is the ridge performance ablation on all eligible 2025 games; both paired intervals must exclude zero in the positive direction for evidence of improvement. All other comparisons are secondary.
+\paragraph{Metrics and uncertainty.} The primary metric is $\operatorname{MAE}=n^{-1}\sum_i|y_i-\hat y_i|$. For reduced model A and augmented model B, the paired gain is
+\begin{equation}
+\Delta=\frac1n\sum_{i=1}^n\bigl(|y_i-\hat y_i^A|-|y_i-\hat y_i^B|\bigr).
+\end{equation}
+Positive gain favors B. We compute percentile 95\% intervals from 2,000 paired cluster bootstrap resamples (seed 42), separately sampling whole dates and whole home teams with replacement. Each draw retains all games in selected clusters, with repetitions counted, and divides summed losses by the resampled game count. Models are held fixed. Date resampling preserves same-day dependence; home-team resampling preserves within-home-team dependence across the season. An interval containing zero is inconclusive rather than proof of equivalence. Neither scheme captures both sources of dependence simultaneously, and the home-team analysis has only 30 clusters. Development intervals are descriptive, not independent confirmatory inference.
+\paragraph{Sensitivity analysis.} Before scoring, we specified a second evaluation excluding Athletics (ATH) and Tampa Bay Rays (TBA) home games because they played at temporary ballparks. The same frozen predictions and paired bootstrap procedures are used; no model is refitted or selected on either subset. ATH is a new raw team code, so the historical attendance feature uses the league fallback rather than linking ATH to OAK. This limitation is retained rather than changed after testing.
+\section{Results}
+\paragraph{Development results.} Table~\ref{tab:mae} summarizes the six models. The 2024 historical floor beats original ridge by 586 attendees; the date interval is negative ([-837, -332]) but the team interval includes zero ([-1,486, 144]). Adding lagged attendance reduces ridge MAE by 886 relative to the floor (date [681, 1,089], team [553, 1,174]). Performance reduces the strengthened ridge MAE by 223 (date [163, 278], team [93, 380]) and forest MAE by 220 (date [141, 296], team [5, 457]). All six earlier folds show positive observed ridge and forest ablation gains; some team intervals contain zero. Table~\ref{tab:folds} and Appendix B report these tuning-fold results, which are descriptive rather than independent tests.
+\begin{table}[htbp]
+\centering\small
+\caption{Observed MAE by evaluation set, in attendees. The 2025 primary test contains 2,423 games; the sensitivity set excludes 162 Athletics and Rays home games. Model-level intervals appear in Appendix A.}
+\label{tab:mae}
+\begin{tabular}{lrrr}\toprule
+Predictor & 2024 & 2025 all & 2025 excl.\\\midrule
+Historical mean & 5,308 & 6,164 & 5,643\\
+Original ridge & 5,894 & 6,381 & 5,850\\
+Lagged ridge & 4,423 & 5,398 & 4,833\\
+Performance ridge & 4,199 & 5,096 & 4,552\\
+Lagged forest & 4,511 & 5,387 & 4,622\\
+Performance forest & 4,291 & 4,918 & 4,408\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{Primary 2025 test: paired MAE gains and percentile 95\% intervals. Positive favors the first-named model. Other comparisons and subsets appear in Appendix A.}
+\label{tab:testgain}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -216 & [-413, -23] & [-1,215, 613]\\
+Lagged ridge vs. floor & 766 & [606, 920] & [444, 1,083]\\
+Performance vs. lagged ridge & 302 & [232, 363] & [174, 431]\\
+Performance vs. lagged forest & 469 & [381, 551] & [131, 1,012]\\
+Perf. forest vs. perf. ridge & 178 & [64, 292] & [-118, 480]\\
+\bottomrule\end{tabular}
+\end{table}
+\paragraph{Final 2025 test.} The historical mean has MAE 6,164, lower than the original ridge's 6,381. As in development, the original comparison is inconclusive under home-team resampling. Lagged ridge improves on the floor by 766 attendees, with both intervals positive. Adding recent performance further reduces ridge MAE by 302 attendees (5.6\%), with both paired intervals above zero. This is the primary result. For the forest, performance reduces MAE by 469 (8.7\%); both intervals also exclude zero. Although performance forest has the lowest observed MAE (4,918), its 178-attendee gain over performance ridge is inconclusive under team resampling ([-118, 480]). We do not claim that the forest is superior. Figure~\ref{fig:gains} displays the paired feature-addition comparisons.
+\paragraph{Sensitivity.} Excluding the 162 Athletics and Rays home games leaves 2,261 games. Ridge's performance gain remains 282 (date [211, 345], team [152, 413]); forest's gain is 214 (date [132, 290], team [78, 364]). The primary finding therefore persists outside the temporary-park games. The forest's larger full-sample gain is sensitive to their inclusion. The complete uncertainty results are in Appendix A.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{paired_gains.pdf}
+\caption{Paired MAE improvement from adding performance features to each lagged-attendance model. Bars show separate 95\% cluster-bootstrap intervals; the dashed line indicates zero. The 2024 results are developmental; 2025 is the final test, and ``excl.'' omits Athletics and Rays home games.}\label{fig:gains}\end{figure}
+\begin{table}[htbp]
+\centering\small
+\caption{Forward-chaining development MAE. Each column uses the same games; all intervals and paired gains are given in Appendix B.}
+\label{tab:folds}
+\begin{tabular}{lrrrrrr}\toprule
+Year & Floor & Orig. & Lag ridge & Perf. ridge & Lag RF & Perf. RF\\\midrule
+2016 & 5,172 & 5,653 & 4,577 & 4,434 & 4,477 & 4,140\\
+2017 & 5,187 & 5,197 & 4,364 & 4,276 & 4,158 & 4,127\\
+2018 & 5,845 & 5,827 & 5,090 & 4,701 & 5,170 & 4,666\\
+2019 & 5,487 & 5,780 & 4,594 & 4,338 & 4,551 & 4,381\\
+2022 & 6,448 & 6,945 & 5,710 & 5,453 & 5,542 & 5,315\\
+2023 & 5,884 & 6,153 & 4,842 & 4,573 & 4,876 & 4,700\\
+\bottomrule\end{tabular}
+\end{table}
+\section{Discussion and limitations}
+The larger of the two incremental ridge improvements comes from historical attendance, which helps the model respond to evolving team demand. Recent performance adds a smaller but reproducible improvement after controlling for this history. The results concern these fitted models and do not establish that winning causes attendance. Tickets may be purchased before recent games occur; promotions, prices, weather, rivalry, stadium capacity and market changes are omitted. Recorded attendance is not necessarily unconstrained demand. Raw team codes can change following relocation, and the Athletics' code changes in 2025; the sensitivity analysis addresses the two known temporary-park teams without correcting their predictions after the test. The pandemic exclusions limit generalizability and require a longer historical gap for 2022. Dates conservatively exclude same-day results and suspended games from performance histories. We estimate score uncertainty conditional on fitted models; separate date and home-team resampling does not jointly model both dependence structures or year-to-year shifts. Only one final season and about 30 home-team clusters are available. Secondary comparisons are descriptive and not adjusted for multiple testing.
+\paragraph{Conclusion.} On the untouched 2025 season, recent performance reduces lagged-attendance ridge MAE by 302 attendees (5.6\%), with positive paired gains under both bootstrap schemes. The forest comparison and the prespecified temporary-stadium sensitivity analysis support the same directional conclusion. Recent team performance provides incremental out-of-time predictive value for these models, without implying a causal effect or establishing that one model family is universally better.
+\clearpage
+\section*{Acknowledgments and AI use}
+ChatGPT was used to assist with experimental code, debugging, literature discovery, manuscript reconstruction, figures and editing. Numerical results were generated by the accompanying analysis scripts.
+\paragraph{Contributions.} [Confirm actual contributions with all authors before submission; the early draft assigned feature engineering to Kate, model comparisons to Irenka, and uncertainty and figures to Rachel.]
+\paragraph{Code.} \url{https://github.com/irenkani/ESE-4020-Final-Project} (baseline repository; add the revised scripts and results before submission).
+\begin{thebibliography}{9}
+\bibitem{retrosheet} Retrosheet. CSV Downloads and Overview of CSV Downloads. \url{https://www.retrosheet.org/downloads/csvdownloads.html}. Data attribution: The information used here was obtained free of charge from and is copyrighted by Retrosheet.
+\bibitem{lemke2010} Robert J. Lemke, Matthew Leonard, and Kelebogile Tlhokwane. Estimating attendance at Major League Baseball games for the 2007 season. \textit{Journal of Sports Economics}, 11(3):316--348, 2010. \url{https://doi.org/10.1177/1527002509337212}.
+\bibitem{kim2023} Rhino Kim and Sue Ryung Chang. Winning back attendance: Effects of winning performance, online search, and the MLB rule changes for more dynamic games. \textit{Asia Marketing Journal}, 25(3):148--159, 2023. \url{https://doi.org/10.53728/2765-6500.1616}.
+\end{thebibliography}
+\clearpage\appendix
+\section{Development and final-test uncertainty}
+\begin{table}[htbp]
+\centering\small
+\caption{2024 development: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,308 & [5,078, 5,546] & [4,745, 5,867]\\
+Original ridge & 5,894 & [5,703, 6,111] & [5,210, 6,622]\\
+Lagged ridge & 4,423 & [4,237, 4,631] & [4,022, 4,825]\\
+Performance ridge & 4,199 & [4,009, 4,409] & [3,811, 4,575]\\
+Lagged forest & 4,511 & [4,347, 4,681] & [4,110, 4,916]\\
+Performance forest & 4,291 & [4,113, 4,487] & [3,905, 4,664]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2024 development: paired gains and 95\% intervals. Positive favors the first-named model.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -586 & [-837, -332] & [-1,486, 144]\\
+Lagged ridge vs. floor & 886 & [681, 1,089] & [553, 1,174]\\
+Performance ridge vs. floor & 1,109 & [904, 1,303] & [758, 1,426]\\
+Lagged forest vs. floor & 797 & [597, 1,015] & [485, 1,098]\\
+Performance forest vs. floor & 1,018 & [832, 1,218] & [716, 1,290]\\
+Lagged vs. original ridge & 1,471 & [1,346, 1,594] & [881, 2,167]\\
+Performance vs. lagged ridge & 223 & [163, 278] & [93, 380]\\
+Performance vs. lagged forest & 220 & [141, 296] & [5, 457]\\
+Lagged forest vs. lagged ridge & -89 & [-198, 32] & [-321, 136]\\
+Perf. forest vs. perf. ridge & -92 & [-206, 36] & [-324, 133]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2025 full test: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 6,164 & [5,957, 6,373] & [5,132, 7,405]\\
+Original ridge & 6,381 & [6,156, 6,597] & [5,296, 7,686]\\
+Lagged ridge & 5,398 & [5,198, 5,602] & [4,398, 6,692]\\
+Performance ridge & 5,096 & [4,884, 5,321] & [4,171, 6,322]\\
+Lagged forest & 5,387 & [5,180, 5,600] & [4,290, 6,938]\\
+Performance forest & 4,918 & [4,721, 5,119] & [4,091, 5,960]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2025 full test: paired gains and 95\% intervals. Positive favors the first-named model.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -216 & [-413, -23] & [-1,215, 613]\\
+Lagged ridge vs. floor & 766 & [606, 920] & [444, 1,083]\\
+Performance ridge vs. floor & 1,068 & [882, 1,238] & [742, 1,376]\\
+Lagged forest vs. floor & 777 & [596, 957] & [251, 1,235]\\
+Performance forest vs. floor & 1,246 & [1,083, 1,403] & [850, 1,644]\\
+Lagged vs. original ridge & 982 & [877, 1,085] & [302, 1,738]\\
+Performance vs. lagged ridge & 302 & [232, 363] & [174, 431]\\
+Performance vs. lagged forest & 469 & [381, 551] & [131, 1,012]\\
+Lagged forest vs. lagged ridge & 11 & [-95, 123] & [-419, 454]\\
+Perf. forest vs. perf. ridge & 178 & [64, 292] & [-118, 480]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2025 excluding temporary home teams: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,643 & [5,439, 5,854] & [4,867, 6,342]\\
+Original ridge & 5,850 & [5,645, 6,050] & [5,025, 6,837]\\
+Lagged ridge & 4,833 & [4,639, 5,029] & [4,146, 5,543]\\
+Performance ridge & 4,552 & [4,354, 4,769] & [3,944, 5,169]\\
+Lagged forest & 4,622 & [4,437, 4,811] & [4,045, 5,180]\\
+Performance forest & 4,408 & [4,223, 4,602] & [3,881, 4,937]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2025 excluding temporary home teams: paired gains and 95\% intervals. Positive favors the first-named model.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -207 & [-404, -12] & [-1,264, 732]\\
+Lagged ridge vs. floor & 810 & [647, 968] & [445, 1,144]\\
+Performance ridge vs. floor & 1,091 & [906, 1,259] & [716, 1,431]\\
+Lagged forest vs. floor & 1,021 & [836, 1,207] & [649, 1,376]\\
+Performance forest vs. floor & 1,235 & [1,065, 1,400] & [851, 1,588]\\
+Lagged vs. original ridge & 1,017 & [904, 1,128] & [284, 1,823]\\
+Performance vs. lagged ridge & 282 & [211, 345] & [152, 413]\\
+Performance vs. lagged forest & 214 & [132, 290] & [78, 364]\\
+Lagged forest vs. lagged ridge & 211 & [101, 322] & [-126, 589]\\
+Perf. forest vs. perf. ridge & 144 & [29, 262] & [-114, 424]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\section{Forward-chaining fold uncertainty}
+\begin{table}[htbp]
+\centering\small
+\caption{2016: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,172 & [4,966, 5,389] & [4,427, 5,934]\\
+Original ridge & 5,653 & [5,487, 5,832] & [4,665, 6,801]\\
+Lagged ridge & 4,577 & [4,412, 4,766] & [4,046, 5,194]\\
+Performance ridge & 4,434 & [4,256, 4,643] & [3,922, 5,043]\\
+Lagged forest & 4,477 & [4,295, 4,687] & [3,788, 5,179]\\
+Performance forest & 4,140 & [3,959, 4,356] & [3,586, 4,709]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2016: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -481 & [-682, -274] & [-1,472, 414]\\
+Lagged ridge vs. floor & 596 & [430, 768] & [179, 936]\\
+Performance ridge vs. floor & 739 & [570, 908] & [252, 1,122]\\
+Lagged forest vs. floor & 695 & [495, 891] & [367, 1,040]\\
+Performance forest vs. floor & 1,032 & [850, 1,212] & [679, 1,406]\\
+Lagged vs. original ridge & 1,077 & [968, 1,191] & [307, 1,960]\\
+Performance vs. lagged ridge & 143 & [76, 204] & [-8, 303]\\
+Performance vs. lagged forest & 337 & [253, 420] & [40, 660]\\
+Lagged forest vs. lagged ridge & 100 & [0, 200] & [-184, 437]\\
+Perf. forest vs. perf. ridge & 294 & [194, 395] & [-3, 645]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2017: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,187 & [4,959, 5,405] & [4,481, 5,853]\\
+Original ridge & 5,197 & [5,022, 5,383] & [4,496, 6,050]\\
+Lagged ridge & 4,364 & [4,176, 4,571] & [3,932, 4,808]\\
+Performance ridge & 4,276 & [4,078, 4,496] & [3,874, 4,702]\\
+Lagged forest & 4,158 & [3,959, 4,368] & [3,652, 4,619]\\
+Performance forest & 4,127 & [3,934, 4,330] & [3,631, 4,606]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2017: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -10 & [-218, 203] & [-899, 754]\\
+Lagged ridge vs. floor & 822 & [658, 992] & [457, 1,118]\\
+Performance ridge vs. floor & 911 & [742, 1,075] & [505, 1,266]\\
+Lagged forest vs. floor & 1,029 & [835, 1,227] & [743, 1,323]\\
+Performance forest vs. floor & 1,059 & [879, 1,244] & [725, 1,399]\\
+Lagged vs. original ridge & 832 & [711, 959] & [158, 1,666]\\
+Performance vs. lagged ridge & 89 & [20, 152] & [-31, 209]\\
+Performance vs. lagged forest & 31 & [-34, 95] & [-95, 160]\\
+Lagged forest vs. lagged ridge & 207 & [118, 289] & [-25, 453]\\
+Perf. forest vs. perf. ridge & 149 & [56, 239] & [-90, 404]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2018: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,845 & [5,615, 6,096] & [5,006, 6,693]\\
+Original ridge & 5,827 & [5,596, 6,088] & [4,942, 6,759]\\
+Lagged ridge & 5,090 & [4,909, 5,287] & [4,339, 5,909]\\
+Performance ridge & 4,701 & [4,523, 4,891] & [4,093, 5,418]\\
+Lagged forest & 5,170 & [4,966, 5,412] & [4,363, 6,035]\\
+Performance forest & 4,666 & [4,469, 4,903] & [4,002, 5,413]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2018: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & 18 & [-264, 298] & [-711, 807]\\
+Lagged ridge vs. floor & 754 & [580, 957] & [418, 1,087]\\
+Performance ridge vs. floor & 1,143 & [974, 1,333] & [767, 1,461]\\
+Lagged forest vs. floor & 674 & [473, 880] & [243, 1,107]\\
+Performance forest vs. floor & 1,179 & [998, 1,369] & [821, 1,527]\\
+Lagged vs. original ridge & 737 & [567, 918] & [70, 1,364]\\
+Performance vs. lagged ridge & 389 & [319, 454] & [153, 644]\\
+Performance vs. lagged forest & 504 & [402, 603] & [115, 950]\\
+Lagged forest vs. lagged ridge & -80 & [-196, 23] & [-337, 221]\\
+Perf. forest vs. perf. ridge & 35 & [-98, 157] & [-256, 353]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2019: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,487 & [5,245, 5,743] & [4,853, 6,090]\\
+Original ridge & 5,780 & [5,547, 6,028] & [4,902, 6,772]\\
+Lagged ridge & 4,594 & [4,406, 4,799] & [4,078, 5,146]\\
+Performance ridge & 4,338 & [4,137, 4,555] & [3,942, 4,775]\\
+Lagged forest & 4,551 & [4,378, 4,748] & [3,961, 5,151]\\
+Performance forest & 4,381 & [4,191, 4,601] & [3,908, 4,825]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2019: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -293 & [-569, -8] & [-1,256, 572]\\
+Lagged ridge vs. floor & 893 & [700, 1,085] & [580, 1,190]\\
+Performance ridge vs. floor & 1,148 & [952, 1,342] & [822, 1,448]\\
+Lagged forest vs. floor & 936 & [740, 1,131] & [414, 1,368]\\
+Performance forest vs. floor & 1,106 & [923, 1,295] & [651, 1,492]\\
+Lagged vs. original ridge & 1,187 & [1,004, 1,362] & [472, 2,037]\\
+Performance vs. lagged ridge & 255 & [190, 314] & [74, 434]\\
+Performance vs. lagged forest & 171 & [96, 245] & [-63, 435]\\
+Lagged forest vs. lagged ridge & 42 & [-57, 146] & [-441, 440]\\
+Perf. forest vs. perf. ridge & -42 & [-163, 77] & [-445, 315]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2022: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 6,448 & [6,224, 6,695] & [5,729, 7,240]\\
+Original ridge & 6,945 & [6,765, 7,129] & [6,194, 7,811]\\
+Lagged ridge & 5,710 & [5,532, 5,883] & [4,993, 6,481]\\
+Performance ridge & 5,453 & [5,265, 5,644] & [4,829, 6,139]\\
+Lagged forest & 5,542 & [5,359, 5,712] & [4,820, 6,383]\\
+Performance forest & 5,315 & [5,142, 5,482] & [4,667, 6,043]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2022: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -496 & [-714, -296] & [-1,408, 368]\\
+Lagged ridge vs. floor & 739 & [550, 927] & [490, 969]\\
+Performance ridge vs. floor & 995 & [797, 1,184] & [715, 1,270]\\
+Lagged forest vs. floor & 906 & [731, 1,089] & [558, 1,231]\\
+Performance forest vs. floor & 1,134 & [970, 1,293] & [793, 1,498]\\
+Lagged vs. original ridge & 1,235 & [1,120, 1,349] & [424, 2,135]\\
+Performance vs. lagged ridge & 257 & [194, 315] & [28, 494]\\
+Performance vs. lagged forest & 227 & [150, 313] & [-114, 628]\\
+Lagged forest vs. lagged ridge & 168 & [90, 245] & [-38, 349]\\
+Perf. forest vs. perf. ridge & 138 & [55, 230] & [-54, 335]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering\small
+\caption{2023: individual MAE and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & Date CI & Team CI\\\midrule
+Historical mean & 5,884 & [5,595, 6,197] & [5,177, 6,600]\\
+Original ridge & 6,153 & [5,993, 6,315] & [5,289, 7,071]\\
+Lagged ridge & 4,842 & [4,643, 5,044] & [4,269, 5,437]\\
+Performance ridge & 4,573 & [4,377, 4,771] & [4,003, 5,134]\\
+Lagged forest & 4,876 & [4,683, 5,079] & [4,294, 5,474]\\
+Performance forest & 4,700 & [4,519, 4,889] & [4,140, 5,305]\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{2023: paired gains and 95\% intervals.}
+\begin{tabular}{lrrr}\toprule
+Comparison & Gain & Date CI & Team CI\\\midrule
+Original ridge vs. floor & -269 & [-568, 57] & [-1,413, 823]\\
+Lagged ridge vs. floor & 1,042 & [822, 1,249] & [724, 1,329]\\
+Performance ridge vs. floor & 1,311 & [1,080, 1,528] & [982, 1,634]\\
+Lagged forest vs. floor & 1,008 & [771, 1,246] & [607, 1,383]\\
+Performance forest vs. floor & 1,184 & [945, 1,432] & [741, 1,605]\\
+Lagged vs. original ridge & 1,311 & [1,105, 1,519] & [368, 2,269]\\
+Performance vs. lagged ridge & 269 & [203, 335] & [151, 402]\\
+Performance vs. lagged forest & 176 & [101, 254] & [-34, 406]\\
+Lagged forest vs. lagged ridge & -34 & [-122, 55] & [-290, 233]\\
+Perf. forest vs. perf. ridge & -127 & [-227, -26] & [-398, 127]\\
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\end{document}

@@ -1,0 +1,317 @@
+{
+  "all": {
+    "n": 2423,
+    "mae": {
+      "historical": 6164.221065709839,
+      "ridge_original": 6380.522979872687,
+      "ridge_context": 5398.27836714807,
+      "ridge_performance": 5096.010132950954,
+      "forest_context": 5387.312924705112,
+      "forest_performance": 4917.914190053022
+    },
+    "gains": {
+      "historical minus ridge_original": -216.30191416284742,
+      "historical minus ridge_context": 765.9426985617692,
+      "historical minus ridge_performance": 1068.210932758885,
+      "historical minus forest_context": 776.9081410047274,
+      "historical minus forest_performance": 1246.3068756568173,
+      "ridge_context minus ridge_performance": 302.2682341971158,
+      "ridge_original minus ridge_context": 982.2446127246167,
+      "forest_context minus forest_performance": 469.39873465208984,
+      "ridge_context minus forest_context": 10.965442442958192,
+      "ridge_performance minus forest_performance": 178.09594289793222
+    },
+    "date_ci": {
+      "historical": [
+        5957.137588054892,
+        6373.393619252681
+      ],
+      "ridge_original": [
+        6156.190652271648,
+        6597.219586746891
+      ],
+      "ridge_context": [
+        5198.426630536028,
+        5602.323840373701
+      ],
+      "ridge_performance": [
+        4884.426381341021,
+        5321.417058983388
+      ],
+      "forest_context": [
+        5179.662793030539,
+        5599.575927809277
+      ],
+      "forest_performance": [
+        4721.020345448575,
+        5118.831429943212
+      ],
+      "historical minus ridge_original": [
+        -412.89885468018673,
+        -22.81696576281016
+      ],
+      "historical minus ridge_context": [
+        606.1687974218078,
+        919.9235505002318
+      ],
+      "historical minus ridge_performance": [
+        882.2287411798509,
+        1237.603917001805
+      ],
+      "historical minus forest_context": [
+        595.678565161344,
+        956.5420639932387
+      ],
+      "historical minus forest_performance": [
+        1082.7514083339395,
+        1403.205584041413
+      ],
+      "ridge_context minus ridge_performance": [
+        231.8382988444451,
+        362.53397062706256
+      ],
+      "ridge_original minus ridge_context": [
+        876.9096737312274,
+        1084.801834915656
+      ],
+      "forest_context minus forest_performance": [
+        381.09300709790944,
+        550.7257405008717
+      ],
+      "ridge_context minus forest_context": [
+        -95.22660766240001,
+        122.82466364417833
+      ],
+      "ridge_performance minus forest_performance": [
+        64.45030662554518,
+        291.85544798598414
+      ]
+    },
+    "team_ci": {
+      "historical": [
+        5131.684392792035,
+        7405.356979724179
+      ],
+      "ridge_original": [
+        5296.031289064581,
+        7685.53906125815
+      ],
+      "ridge_context": [
+        4398.01250441971,
+        6692.2827048724685
+      ],
+      "ridge_performance": [
+        4170.665275826335,
+        6322.23422540007
+      ],
+      "forest_context": [
+        4289.775942569186,
+        6938.192692631931
+      ],
+      "forest_performance": [
+        4091.326480119562,
+        5959.829265471994
+      ],
+      "historical minus ridge_original": [
+        -1214.7333535443418,
+        612.5181111011475
+      ],
+      "historical minus ridge_context": [
+        444.22260240471377,
+        1083.0792231189662
+      ],
+      "historical minus ridge_performance": [
+        741.676143235995,
+        1376.2308002990658
+      ],
+      "historical minus forest_context": [
+        250.82935186915412,
+        1234.6089553449551
+      ],
+      "historical minus forest_performance": [
+        850.2763456140085,
+        1643.8658817243418
+      ],
+      "ridge_context minus ridge_performance": [
+        173.8041001768279,
+        431.2118367302967
+      ],
+      "ridge_original minus ridge_context": [
+        302.3047854656016,
+        1737.8829993334807
+      ],
+      "forest_context minus forest_performance": [
+        130.67454952870182,
+        1012.3637543259457
+      ],
+      "ridge_context minus forest_context": [
+        -419.09845396214496,
+        454.42531821725515
+      ],
+      "ridge_performance minus forest_performance": [
+        -117.52148646026777,
+        480.34629235070975
+      ]
+    }
+  },
+  "without_temporary_home_teams": {
+    "n": 2261,
+    "mae": {
+      "historical": 5642.789510281026,
+      "ridge_original": 5850.026740726104,
+      "ridge_context": 4833.126863061706,
+      "ridge_performance": 4551.597295269523,
+      "forest_context": 4622.101308846842,
+      "forest_performance": 4407.855499132726
+    },
+    "gains": {
+      "historical minus ridge_original": -207.23723044507824,
+      "historical minus ridge_context": 809.6626472193202,
+      "historical minus ridge_performance": 1091.1922150115033,
+      "historical minus forest_context": 1020.6882014341845,
+      "historical minus forest_performance": 1234.9340111482998,
+      "ridge_context minus ridge_performance": 281.5295677921831,
+      "ridge_original minus ridge_context": 1016.8998776643984,
+      "forest_context minus forest_performance": 214.24580971411524,
+      "ridge_context minus forest_context": 211.02555421486431,
+      "ridge_performance minus forest_performance": 143.74179613679644
+    },
+    "date_ci": {
+      "historical": [
+        5438.611969355166,
+        5853.812885235782
+      ],
+      "ridge_original": [
+        5645.144014081643,
+        6049.824331215031
+      ],
+      "ridge_context": [
+        4639.0122834405665,
+        5028.80301528948
+      ],
+      "ridge_performance": [
+        4354.181345634341,
+        4768.671413476037
+      ],
+      "forest_context": [
+        4437.448980856693,
+        4810.67815325118
+      ],
+      "forest_performance": [
+        4222.725546127375,
+        4602.261408274416
+      ],
+      "historical minus ridge_original": [
+        -404.0200861530559,
+        -12.447535366944246
+      ],
+      "historical minus ridge_context": [
+        647.1989899971105,
+        967.5180058658066
+      ],
+      "historical minus ridge_performance": [
+        905.5807550333857,
+        1259.4881848269301
+      ],
+      "historical minus forest_context": [
+        836.2663985939661,
+        1206.9699574032443
+      ],
+      "historical minus forest_performance": [
+        1065.1314944260653,
+        1399.8241111181171
+      ],
+      "ridge_context minus ridge_performance": [
+        210.79393451261177,
+        344.5981800308345
+      ],
+      "ridge_original minus ridge_context": [
+        903.7148567763924,
+        1127.8668430779103
+      ],
+      "forest_context minus forest_performance": [
+        132.31978068204364,
+        290.2033006289276
+      ],
+      "ridge_context minus forest_context": [
+        101.12636818269316,
+        322.4319895675433
+      ],
+      "ridge_performance minus forest_performance": [
+        28.511416088701502,
+        261.6466817131367
+      ]
+    },
+    "team_ci": {
+      "historical": [
+        4866.847488933031,
+        6341.974880688792
+      ],
+      "ridge_original": [
+        5025.155991359991,
+        6837.427775833139
+      ],
+      "ridge_context": [
+        4146.339254330863,
+        5542.704863553445
+      ],
+      "ridge_performance": [
+        3943.85553350136,
+        5169.200929945114
+      ],
+      "forest_context": [
+        4045.251749633089,
+        5179.532122175275
+      ],
+      "forest_performance": [
+        3880.830573753595,
+        4936.616819852888
+      ],
+      "historical minus ridge_original": [
+        -1264.3172400215026,
+        732.3768316043947
+      ],
+      "historical minus ridge_context": [
+        445.4329298295795,
+        1143.8626244545994
+      ],
+      "historical minus ridge_performance": [
+        716.1773513987416,
+        1431.0024393881642
+      ],
+      "historical minus forest_context": [
+        648.5216904046451,
+        1375.5153574614537
+      ],
+      "historical minus forest_performance": [
+        850.8439659995922,
+        1587.7163248843879
+      ],
+      "ridge_context minus ridge_performance": [
+        151.76234723838766,
+        412.5203191075023
+      ],
+      "ridge_original minus ridge_context": [
+        284.39827088831487,
+        1822.812977882744
+      ],
+      "forest_context minus forest_performance": [
+        77.88676363166513,
+        364.37353269061083
+      ],
+      "ridge_context minus forest_context": [
+        -126.48509215321464,
+        588.6737439944457
+      ],
+      "ridge_performance minus forest_performance": [
+        -113.81651587430807,
+        424.07553495577747
+      ]
+    }
+  },
+  "excluded_n": 162,
+  "excluded_teams": [
+    "ATH",
+    "TBA"
+  ]
+}

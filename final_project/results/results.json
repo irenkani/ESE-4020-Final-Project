@@ -1,0 +1,834 @@
+{
+  "selected": {
+    "ridge_original": 3.1622776601683795,
+    "ridge_context": 100.0,
+    "ridge_performance": 100.0
+  },
+  "tuning": {
+    "ridge_original": [
+      {
+        "alpha": 0.001,
+        "mean_mae": 5926.769708577255
+      },
+      {
+        "alpha": 0.0031622776601683794,
+        "mean_mae": 5926.768935390024
+      },
+      {
+        "alpha": 0.01,
+        "mean_mae": 5926.766491315318
+      },
+      {
+        "alpha": 0.03162277660168379,
+        "mean_mae": 5926.758772046106
+      },
+      {
+        "alpha": 0.1,
+        "mean_mae": 5926.73445710877
+      },
+      {
+        "alpha": 0.31622776601683794,
+        "mean_mae": 5926.658515560281
+      },
+      {
+        "alpha": 1.0,
+        "mean_mae": 5926.42986015604
+      },
+      {
+        "alpha": 3.1622776601683795,
+        "mean_mae": 5925.863071064916
+      },
+      {
+        "alpha": 10.0,
+        "mean_mae": 5926.059172441837
+      },
+      {
+        "alpha": 31.622776601683793,
+        "mean_mae": 5934.500664645832
+      },
+      {
+        "alpha": 100.0,
+        "mean_mae": 5994.578952365344
+      },
+      {
+        "alpha": 316.2277660168379,
+        "mean_mae": 6271.013736976406
+      },
+      {
+        "alpha": 1000.0,
+        "mean_mae": 7011.102549814451
+      }
+    ],
+    "ridge_context": [
+      {
+        "alpha": 0.001,
+        "mean_mae": 4894.017701838821
+      },
+      {
+        "alpha": 0.0031622776601683794,
+        "mean_mae": 4894.015065095087
+      },
+      {
+        "alpha": 0.01,
+        "mean_mae": 4894.006728073963
+      },
+      {
+        "alpha": 0.03162277660168379,
+        "mean_mae": 4893.980375038918
+      },
+      {
+        "alpha": 0.1,
+        "mean_mae": 4893.897148634588
+      },
+      {
+        "alpha": 0.31622776601683794,
+        "mean_mae": 4893.635049561041
+      },
+      {
+        "alpha": 1.0,
+        "mean_mae": 4892.818600238127
+      },
+      {
+        "alpha": 3.1622776601683795,
+        "mean_mae": 4890.362903775007
+      },
+      {
+        "alpha": 10.0,
+        "mean_mae": 4884.000014804348
+      },
+      {
+        "alpha": 31.622776601683793,
+        "mean_mae": 4872.714358469505
+      },
+      {
+        "alpha": 100.0,
+        "mean_mae": 4862.769517141805
+      },
+      {
+        "alpha": 316.2277660168379,
+        "mean_mae": 4874.647381926558
+      },
+      {
+        "alpha": 1000.0,
+        "mean_mae": 4960.280090026506
+      }
+    ],
+    "ridge_performance": [
+      {
+        "alpha": 0.001,
+        "mean_mae": 4653.399332956356
+      },
+      {
+        "alpha": 0.0031622776601683794,
+        "mean_mae": 4653.396879514695
+      },
+      {
+        "alpha": 0.01,
+        "mean_mae": 4653.389122122598
+      },
+      {
+        "alpha": 0.03162277660168379,
+        "mean_mae": 4653.364601805207
+      },
+      {
+        "alpha": 0.1,
+        "mean_mae": 4653.28716865994
+      },
+      {
+        "alpha": 0.31622776601683794,
+        "mean_mae": 4653.043366437386
+      },
+      {
+        "alpha": 1.0,
+        "mean_mae": 4652.28405983368
+      },
+      {
+        "alpha": 3.1622776601683795,
+        "mean_mae": 4650.09331498203
+      },
+      {
+        "alpha": 10.0,
+        "mean_mae": 4644.165848000446
+      },
+      {
+        "alpha": 31.622776601683793,
+        "mean_mae": 4634.752165190709
+      },
+      {
+        "alpha": 100.0,
+        "mean_mae": 4629.303529383735
+      },
+      {
+        "alpha": 316.2277660168379,
+        "mean_mae": 4645.2345402198225
+      },
+      {
+        "alpha": 1000.0,
+        "mean_mae": 4729.872884056388
+      }
+    ]
+  },
+  "year_counts": {
+    "2008": 2415,
+    "2009": 2418,
+    "2010": 2424,
+    "2011": 2418,
+    "2012": 2423,
+    "2013": 2425,
+    "2014": 2421,
+    "2015": 2417,
+    "2016": 2425,
+    "2017": 2420,
+    "2018": 2414,
+    "2019": 2417,
+    "2022": 2405,
+    "2023": 2415,
+    "2024": 2413
+  },
+  "seasons": {
+    "2016": {
+      "n": 2425,
+      "mae": {
+        "historical": 5172.404780833778,
+        "ridge_original": 5653.150302574182,
+        "ridge_context": 4576.543575894155,
+        "ridge_performance": 4433.79401977202
+      },
+      "gains": {
+        "historical minus ridge_original": -480.745521740404,
+        "historical minus ridge_context": 595.8612049396233,
+        "historical minus ridge_performance": 738.6107610617582,
+        "ridge_context minus ridge_performance": 142.7495561221349,
+        "ridge_original minus ridge_context": 1076.6067266800274
+      },
+      "date_ci": {
+        "historical": [
+          4966.055398702552,
+          5388.622532093627
+        ],
+        "ridge_original": [
+          5486.63829643466,
+          5832.23998317601
+        ],
+        "ridge_context": [
+          4412.132354842926,
+          4765.590155622375
+        ],
+        "ridge_performance": [
+          4255.810182612775,
+          4642.960254400786
+        ],
+        "historical minus ridge_original": [
+          -682.4948050626446,
+          -273.9719457228583
+        ],
+        "historical minus ridge_context": [
+          430.19021882029995,
+          768.1473572726552
+        ],
+        "historical minus ridge_performance": [
+          570.1184300675169,
+          907.5988557534199
+        ],
+        "ridge_context minus ridge_performance": [
+          76.13600606161374,
+          203.86927635042375
+        ],
+        "ridge_original minus ridge_context": [
+          967.848975751646,
+          1190.6244179951711
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          4426.641790345142,
+          5934.422276591604
+        ],
+        "ridge_original": [
+          4664.567956564984,
+          6801.006629296481
+        ],
+        "ridge_context": [
+          4045.5880691633647,
+          5193.644342370026
+        ],
+        "ridge_performance": [
+          3922.1008556258616,
+          5042.688688064162
+        ],
+        "historical minus ridge_original": [
+          -1471.7161545100216,
+          414.34972086645365
+        ],
+        "historical minus ridge_context": [
+          178.8173613528142,
+          936.0382740575861
+        ],
+        "historical minus ridge_performance": [
+          252.02511426072937,
+          1122.1893817075313
+        ],
+        "ridge_context minus ridge_performance": [
+          -8.244434992080242,
+          302.7817564001475
+        ],
+        "ridge_original minus ridge_context": [
+          306.7757978152626,
+          1960.0904628970761
+        ]
+      }
+    },
+    "2017": {
+      "n": 2420,
+      "mae": {
+        "historical": 5186.512283759311,
+        "ridge_original": 5196.540830343703,
+        "ridge_context": 4364.45964267322,
+        "ridge_performance": 4275.800135075704
+      },
+      "gains": {
+        "historical minus ridge_original": -10.028546584392643,
+        "historical minus ridge_context": 822.0526410860912,
+        "historical minus ridge_performance": 910.7121486836068,
+        "ridge_context minus ridge_performance": 88.65950759751559,
+        "ridge_original minus ridge_context": 832.0811876704838
+      },
+      "date_ci": {
+        "historical": [
+          4959.186068061666,
+          5405.269963389513
+        ],
+        "ridge_original": [
+          5021.823444456278,
+          5382.97155476772
+        ],
+        "ridge_context": [
+          4175.914005298166,
+          4570.7286689654275
+        ],
+        "ridge_performance": [
+          4077.5913686802205,
+          4495.884367980677
+        ],
+        "historical minus ridge_original": [
+          -218.2176328636504,
+          202.99325031632515
+        ],
+        "historical minus ridge_context": [
+          657.8575762489058,
+          992.3746391760449
+        ],
+        "historical minus ridge_performance": [
+          741.5794117202995,
+          1075.3581467773192
+        ],
+        "ridge_context minus ridge_performance": [
+          20.162589748613435,
+          152.07642296100266
+        ],
+        "ridge_original minus ridge_context": [
+          710.8133669383891,
+          959.4745779456616
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          4480.665027191167,
+          5852.9514259686875
+        ],
+        "ridge_original": [
+          4496.33759318294,
+          6050.178670106193
+        ],
+        "ridge_context": [
+          3932.301059666622,
+          4808.215953978321
+        ],
+        "ridge_performance": [
+          3874.409147661031,
+          4702.367000807892
+        ],
+        "historical minus ridge_original": [
+          -899.1209166791152,
+          753.5699891741907
+        ],
+        "historical minus ridge_context": [
+          457.3575553335091,
+          1117.8757241065628
+        ],
+        "historical minus ridge_performance": [
+          504.8812626315465,
+          1266.4359606502037
+        ],
+        "ridge_context minus ridge_performance": [
+          -31.18366016627681,
+          209.10937586690676
+        ],
+        "ridge_original minus ridge_context": [
+          158.01162409206694,
+          1665.5526653474406
+        ]
+      }
+    },
+    "2018": {
+      "n": 2414,
+      "mae": {
+        "historical": 5844.680696627357,
+        "ridge_original": 5827.033350666186,
+        "ridge_context": 5090.216412986477,
+        "ridge_performance": 4701.335908121134
+      },
+      "gains": {
+        "historical minus ridge_original": 17.647345961170686,
+        "historical minus ridge_context": 754.4642836408802,
+        "historical minus ridge_performance": 1143.3447885062233,
+        "ridge_context minus ridge_performance": 388.880504865343,
+        "ridge_original minus ridge_context": 736.8169376797096
+      },
+      "date_ci": {
+        "historical": [
+          5614.637307878055,
+          6095.891384706487
+        ],
+        "ridge_original": [
+          5595.722930957134,
+          6088.494614865509
+        ],
+        "ridge_context": [
+          4909.128271192172,
+          5287.426504856517
+        ],
+        "ridge_performance": [
+          4523.201120921083,
+          4890.985084694302
+        ],
+        "historical minus ridge_original": [
+          -264.1896666995075,
+          297.77854364649085
+        ],
+        "historical minus ridge_context": [
+          579.848525037101,
+          956.7215756074507
+        ],
+        "historical minus ridge_performance": [
+          973.5847584515058,
+          1333.291320127269
+        ],
+        "ridge_context minus ridge_performance": [
+          318.69037282243687,
+          453.88083546169804
+        ],
+        "ridge_original minus ridge_context": [
+          567.403650013799,
+          918.111912217904
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          5005.676841110814,
+          6692.950839189068
+        ],
+        "ridge_original": [
+          4942.037176913831,
+          6759.365832281005
+        ],
+        "ridge_context": [
+          4339.1219911686085,
+          5908.979671625688
+        ],
+        "ridge_performance": [
+          4092.7753156917875,
+          5417.8746799448645
+        ],
+        "historical minus ridge_original": [
+          -710.8974961734007,
+          807.1930464216277
+        ],
+        "historical minus ridge_context": [
+          417.6448523688903,
+          1086.8812746925728
+        ],
+        "historical minus ridge_performance": [
+          767.1965191382232,
+          1460.5326620771973
+        ],
+        "ridge_context minus ridge_performance": [
+          153.1444799848329,
+          644.3793526159815
+        ],
+        "ridge_original minus ridge_context": [
+          69.57856002962467,
+          1364.3038646835025
+        ]
+      }
+    },
+    "2019": {
+      "n": 2417,
+      "mae": {
+        "historical": 5486.841336814297,
+        "ridge_original": 5780.113487305711,
+        "ridge_context": 4593.524196283053,
+        "ridge_performance": 4338.398618738426
+      },
+      "gains": {
+        "historical minus ridge_original": -293.2721504914134,
+        "historical minus ridge_context": 893.3171405312441,
+        "historical minus ridge_performance": 1148.4427180758712,
+        "ridge_context minus ridge_performance": 255.12557754462705,
+        "ridge_original minus ridge_context": 1186.5892910226576
+      },
+      "date_ci": {
+        "historical": [
+          5244.557980751314,
+          5742.846867965569
+        ],
+        "ridge_original": [
+          5547.316142005833,
+          6028.315631201843
+        ],
+        "ridge_context": [
+          4405.656877217806,
+          4798.801387023084
+        ],
+        "ridge_performance": [
+          4136.646116078772,
+          4555.483238637648
+        ],
+        "historical minus ridge_original": [
+          -568.6754861895162,
+          -7.743857640169828
+        ],
+        "historical minus ridge_context": [
+          699.650913129736,
+          1085.2593871514555
+        ],
+        "historical minus ridge_performance": [
+          951.5981551952837,
+          1341.9043784380353
+        ],
+        "ridge_context minus ridge_performance": [
+          189.98791865135382,
+          314.06729094084227
+        ],
+        "ridge_original minus ridge_context": [
+          1003.9622452193818,
+          1362.0696973736842
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          4852.60288345072,
+          6090.288438205655
+        ],
+        "ridge_original": [
+          4902.338795587645,
+          6771.833344723191
+        ],
+        "ridge_context": [
+          4077.960819789186,
+          5145.834450454015
+        ],
+        "ridge_performance": [
+          3942.1664246938035,
+          4775.406263024912
+        ],
+        "historical minus ridge_original": [
+          -1256.1693016929237,
+          571.9281936196071
+        ],
+        "historical minus ridge_context": [
+          579.9652132883946,
+          1190.053583980928
+        ],
+        "historical minus ridge_performance": [
+          821.6831265634484,
+          1448.1814258515424
+        ],
+        "ridge_context minus ridge_performance": [
+          74.03713185792927,
+          434.2231381996792
+        ],
+        "ridge_original minus ridge_context": [
+          472.3772871598354,
+          2036.7238544106335
+        ]
+      }
+    },
+    "2022": {
+      "n": 2405,
+      "mae": {
+        "historical": 6448.424752088898,
+        "ridge_original": 6944.883572127512,
+        "ridge_context": 5709.806330258681,
+        "ridge_performance": 5453.220970930123
+      },
+      "gains": {
+        "historical minus ridge_original": -496.45882003861425,
+        "historical minus ridge_context": 738.6184218302169,
+        "historical minus ridge_performance": 995.2037811587743,
+        "ridge_context minus ridge_performance": 256.5853593285574,
+        "ridge_original minus ridge_context": 1235.0772418688312
+      },
+      "date_ci": {
+        "historical": [
+          6224.163083710812,
+          6694.668209269809
+        ],
+        "ridge_original": [
+          6765.26246749131,
+          7129.428594054896
+        ],
+        "ridge_context": [
+          5532.19325160949,
+          5882.581191779079
+        ],
+        "ridge_performance": [
+          5265.416861704964,
+          5643.60569863538
+        ],
+        "historical minus ridge_original": [
+          -713.6824049479322,
+          -295.8447992561168
+        ],
+        "historical minus ridge_context": [
+          549.5284998824334,
+          927.4689454188691
+        ],
+        "historical minus ridge_performance": [
+          796.8521265938017,
+          1184.2131868549925
+        ],
+        "ridge_context minus ridge_performance": [
+          193.86880757416372,
+          314.59062469936015
+        ],
+        "ridge_original minus ridge_context": [
+          1119.7838425770142,
+          1349.060045512187
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          5729.305073238131,
+          7239.750848210771
+        ],
+        "ridge_original": [
+          6193.974803867382,
+          7810.6895684249075
+        ],
+        "ridge_context": [
+          4992.85932295251,
+          6481.0061057955445
+        ],
+        "ridge_performance": [
+          4828.6964011038635,
+          6138.55497687597
+        ],
+        "historical minus ridge_original": [
+          -1407.9678772484447,
+          368.4209590698786
+        ],
+        "historical minus ridge_context": [
+          489.52628446027865,
+          969.1095525750635
+        ],
+        "historical minus ridge_performance": [
+          715.3401812715446,
+          1270.2752058758704
+        ],
+        "ridge_context minus ridge_performance": [
+          27.724086257500744,
+          493.57168060947276
+        ],
+        "ridge_original minus ridge_context": [
+          423.5247824412351,
+          2134.584404837838
+        ]
+      }
+    },
+    "2023": {
+      "n": 2415,
+      "mae": {
+        "historical": 5884.06876338701,
+        "ridge_original": 6153.456883372204,
+        "ridge_context": 4842.066944755249,
+        "ridge_performance": 4573.271523665
+      },
+      "gains": {
+        "historical minus ridge_original": -269.38811998519395,
+        "historical minus ridge_context": 1042.0018186317611,
+        "historical minus ridge_performance": 1310.79723972201,
+        "ridge_context minus ridge_performance": 268.79542109024896,
+        "ridge_original minus ridge_context": 1311.389938616955
+      },
+      "date_ci": {
+        "historical": [
+          5595.159455116669,
+          6196.592801313943
+        ],
+        "ridge_original": [
+          5992.795369652034,
+          6314.9746151455265
+        ],
+        "ridge_context": [
+          4642.858830076223,
+          5043.873076055295
+        ],
+        "ridge_performance": [
+          4376.948222115775,
+          4770.903646086722
+        ],
+        "historical minus ridge_original": [
+          -567.5504158810387,
+          57.080489260953854
+        ],
+        "historical minus ridge_context": [
+          822.0347500866442,
+          1249.363277732569
+        ],
+        "historical minus ridge_performance": [
+          1079.9168454612404,
+          1528.4091376438353
+        ],
+        "ridge_context minus ridge_performance": [
+          203.12542347934507,
+          335.1688175702838
+        ],
+        "ridge_original minus ridge_context": [
+          1105.4900824016474,
+          1518.7715806814335
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          5177.2383781980925,
+          6599.839592505555
+        ],
+        "ridge_original": [
+          5288.850936519762,
+          7070.796820383211
+        ],
+        "ridge_context": [
+          4269.1562822610795,
+          5437.081353896325
+        ],
+        "ridge_performance": [
+          4003.30712549612,
+          5133.533884902355
+        ],
+        "historical minus ridge_original": [
+          -1413.2876374063696,
+          822.9915659768798
+        ],
+        "historical minus ridge_context": [
+          724.2105114873123,
+          1328.929057725156
+        ],
+        "historical minus ridge_performance": [
+          982.3547364262395,
+          1634.2336788378336
+        ],
+        "ridge_context minus ridge_performance": [
+          151.4274630461333,
+          402.2945617110589
+        ],
+        "ridge_original minus ridge_context": [
+          367.60936224243727,
+          2268.6018828983333
+        ]
+      }
+    },
+    "2024": {
+      "n": 2413,
+      "mae": {
+        "historical": 5308.386556507235,
+        "ridge_original": 5893.940125779949,
+        "ridge_context": 4422.62374861413,
+        "ridge_performance": 4199.274990714899
+      },
+      "gains": {
+        "historical minus ridge_original": -585.5535692727144,
+        "historical minus ridge_context": 885.7628078931048,
+        "historical minus ridge_performance": 1109.1115657923356,
+        "ridge_context minus ridge_performance": 223.3487578992308,
+        "ridge_original minus ridge_context": 1471.3163771658192
+      },
+      "date_ci": {
+        "historical": [
+          5077.771876705945,
+          5545.524756532661
+        ],
+        "ridge_original": [
+          5703.4575536898565,
+          6110.959014540045
+        ],
+        "ridge_context": [
+          4237.100511523557,
+          4630.780483919295
+        ],
+        "ridge_performance": [
+          4009.1382815311417,
+          4408.586142157323
+        ],
+        "historical minus ridge_original": [
+          -836.8829044318611,
+          -331.8974788599434
+        ],
+        "historical minus ridge_context": [
+          681.352418576766,
+          1089.430304313688
+        ],
+        "historical minus ridge_performance": [
+          903.7404387647593,
+          1303.1911574090484
+        ],
+        "ridge_context minus ridge_performance": [
+          163.36539483198277,
+          277.88177237866927
+        ],
+        "ridge_original minus ridge_context": [
+          1345.9021736917823,
+          1594.4447886439707
+        ]
+      },
+      "team_ci": {
+        "historical": [
+          4744.823876106807,
+          5866.737719683781
+        ],
+        "ridge_original": [
+          5209.971448648685,
+          6621.691768572172
+        ],
+        "ridge_context": [
+          4021.6408988625662,
+          4825.262274992703
+        ],
+        "ridge_performance": [
+          3810.749118349297,
+          4575.160030989219
+        ],
+        "historical minus ridge_original": [
+          -1486.016693974198,
+          143.81225546659272
+        ],
+        "historical minus ridge_context": [
+          553.136304228515,
+          1173.992253804563
+        ],
+        "historical minus ridge_performance": [
+          757.7198103019764,
+          1425.6166668849385
+        ],
+        "ridge_context minus ridge_performance": [
+          92.81562758360043,
+          380.01581150709626
+        ],
+        "ridge_original minus ridge_context": [
+          880.6788756749146,
+          2166.5239280610026
+        ]
+      }
+    }
+  }
+}

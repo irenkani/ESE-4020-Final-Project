@@ -1,0 +1,121 @@
+{
+  "primary": "ridge_context minus ridge_performance; 2025 all eligible games; evidence of improvement if both 95% intervals above zero",
+  "secondary": "all other comparisons and sensitivity subset excluding ATH and TBA home games; no selection on test",
+  "training": "2008\u20132024 excluding 2020/2021; 2007 feature initialization; 2019 as previous eligible season for 2022",
+  "evaluation": "daily updating using strictly earlier scores; no 2025 attendance features/refitting; raw Retrosheet team codes, league fallback for missing prior team",
+  "selected": {
+    "ridge_original": 3.1622776601683795,
+    "ridge_context": 100.0,
+    "ridge_performance": 100.0,
+    "forest_context": {
+      "max_depth": 16,
+      "min_samples_leaf": 10
+    },
+    "forest_performance": {
+      "max_depth": 16,
+      "min_samples_leaf": 10
+    }
+  },
+  "forest_fixed": {
+    "n_estimators": 64,
+    "max_features": 0.5,
+    "random_state": 42,
+    "n_jobs": 4
+  },
+  "forest_grid": [
+    {
+      "max_depth": 10,
+      "min_samples_leaf": 20
+    },
+    {
+      "max_depth": 16,
+      "min_samples_leaf": 10
+    }
+  ],
+  "features": {
+    "ridge_original": [],
+    "ridge_context": [
+      "lag_attendance"
+    ],
+    "ridge_performance": [
+      "lag_attendance",
+      "season_win_home",
+      "last10_win_home",
+      "last10_rf_home",
+      "last10_ra_home",
+      "season_win_away",
+      "last10_win_away",
+      "last10_rf_away",
+      "last10_ra_away"
+    ],
+    "forest_context": [
+      "lag_attendance"
+    ],
+    "forest_performance": [
+      "lag_attendance",
+      "season_win_home",
+      "last10_win_home",
+      "last10_rf_home",
+      "last10_ra_home",
+      "season_win_away",
+      "last10_win_away",
+      "last10_rf_away",
+      "last10_ra_away"
+    ]
+  },
+  "comparisons": [
+    [
+      "historical",
+      "ridge_original"
+    ],
+    [
+      "historical",
+      "ridge_context"
+    ],
+    [
+      "historical",
+      "ridge_performance"
+    ],
+    [
+      "historical",
+      "forest_context"
+    ],
+    [
+      "historical",
+      "forest_performance"
+    ],
+    [
+      "ridge_context",
+      "ridge_performance"
+    ],
+    [
+      "ridge_original",
+      "ridge_context"
+    ],
+    [
+      "forest_context",
+      "forest_performance"
+    ],
+    [
+      "ridge_context",
+      "forest_context"
+    ],
+    [
+      "ridge_performance",
+      "forest_performance"
+    ]
+  ],
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 42,
+    "clusters": [
+      "date",
+      "hometeam"
+    ]
+  },
+  "source_sha256": "62bd2b664f458a04a0705c18ceb48483dcd8384f5d3bcbd055f3823d7fb14284",
+  "code_sha256": {
+    "finish.py": "6f40e8258ba7ec920e8a22b8ac5de25314cdea471a9dc12b9143a5afd0f01a9e",
+    "run_ablation.py": "0256c3e3d556ce8ef7a75321294b8b58a2130a87cda9382e125f1c04f18915cd"
+  }
+}
