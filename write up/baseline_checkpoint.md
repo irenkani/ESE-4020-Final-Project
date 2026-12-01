@@ -25,6 +25,6 @@ The historical attendance benchmark was stronger than our contextual ridge basel
 **Kate** will construct recent win percentage and scoring statistics from *prior* games only, with documented handling for the first games of each season. **Irenka** will compare ridge with and without these historical performance features and then test tree-based methods using identical chronological splits. **Rachel** will calculate paired bootstrap confidence intervals for those model comparisons and develop the central figure. We will jointly audit leakage, document missingness, and draft the early paper. The final research question is whether recent team performance reduces held-out MAE beyond contextual features by more than the uncertainty in the paired difference.
 
 ## Code
-[Add GitHub repository URL containing `run_baseline.py`, `requirements.txt`, the data source instructions, `baseline_results.json`, and `validation_predictions_2024.csv`.]
+https://github.com/irenkani/ESE-4020-Final-Project
 
-Data attribution: The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.
+Data attribution: The information used here was obtained free of charge from and is copyrighted by Retrosheet. 
